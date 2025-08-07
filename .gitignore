@@ -1,0 +1,49 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment folders
+vevn/
+venv_check/
+
+# Environment variables
+.env
+.env.*
+
+# SQLite database files
+*.db
+
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs and output
+*.log
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Python-specific
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Docker-related
+*.pid
+*.tar
+docker-compose.override.yml
+
+# Railway/Render/Cloud deployment
+railway.toml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Compiled files
+*.so
