@@ -13,6 +13,14 @@ from inference import router as inference_router
 from auth_utils import get_current_user
 from database import get_connection  # assumes a PostgreSQL get_connection setup
 
+# Import point cloud router
+try:
+    from point_cloud_api import router as point_cloud_router
+    POINT_CLOUD_ENABLED = True
+except ImportError:
+    POINT_CLOUD_ENABLED = False
+    print("Point cloud module not available. Install dependencies: pip install numpy laspy scipy")
+
 app = FastAPI()
 
 # CORS settings
@@ -30,6 +38,10 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Routers
 app.include_router(auth_router, prefix="/auth")
 app.include_router(inference_router, prefix="/video")
+
+# Point cloud router (if available)
+if POINT_CLOUD_ENABLED:
+    app.include_router(point_cloud_router, prefix="/api/pointcloud", tags=["Point Cloud Classification"])
 
 # ----------------------------- MODELS -----------------------------
 class ProfileData(BaseModel):
